@@ -197,7 +197,10 @@ def main():
     enable_ansi_colors()
     ok, stealth_msg = hide_console_from_capture(True)
 
-    file_path = os.path.join(os.path.dirname(os.path.abspath(__file__)), "nhay.txt")
+    base_dir = os.path.dirname(
+        sys.executable if getattr(sys, "frozen", False) else os.path.abspath(__file__)
+    )
+    file_path = os.path.join(base_dir, "nhay.txt")
     cfg = {
         "start_delay": 3.0,   # Delay trước khi bắt đầu gõ ở console
         "min_delay": 0.035,   # Delay tối thiểu giữa 2 ký tự
